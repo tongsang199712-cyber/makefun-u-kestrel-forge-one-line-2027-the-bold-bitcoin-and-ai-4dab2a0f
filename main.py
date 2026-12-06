@@ -12,13 +12,16 @@ import os
 ENTRY = "By 2027, Bitcoin tops $250,000 as AI agents become its biggest new buyers: the first autonomous fund holds 10,000 BTC, and miners stop selling to feed data centers."
 
 
+def validate_entry(text: str, max_chars: int) -> str:
+    cleaned = text.strip()
+    assert cleaned == text, "entry must have no leading or trailing whitespace"
+    assert 1 <= len(cleaned) <= max_chars, f"length {len(cleaned)} outside 1-{max_chars}"
+    return cleaned
+
+
 def main() -> None:
     # Entry point: validate the text, then write it out unchanged.
-    text = ENTRY.strip()
-    # Sanity gate: the text must be 1-180 characters, not just whitespace.
-    # The bound matches the bounty limit for a single line.
-    assert 1 <= len(text) <= 180, f"length {len(text)} outside 1-180"
-    assert text == ENTRY, "text must be written exactly as drafted"
+    text = validate_entry(ENTRY, 180)
     os.makedirs("/output", exist_ok=True)
     # No trailing newline: keeps the file at its smallest byte size
     # (the tie-break favours fewer bytes) and exactly the drafted text.
